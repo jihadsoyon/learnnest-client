@@ -9,7 +9,7 @@ const categories = [
   'Data Science',
   'Design',
   'Business',
-  'Marketing',
+  'AI/Machine Learning',
   'Personal Development',
 ];
 
@@ -42,6 +42,7 @@ const AddCoursesPage = () => {
     })
 
     await res.json()
+    
     router.push('/courses')
 
 
