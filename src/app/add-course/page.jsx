@@ -1,3 +1,7 @@
+'use client';
+
+import Image from 'next/image';
+import { useRouter } from 'next/navigation';
 import { HiOutlineBookOpen, HiOutlineChevronDown } from 'react-icons/hi';
 
 const categories = [
@@ -22,6 +26,29 @@ const Field = ({ label, children, className = '' }) => (
 );
 
 const AddCoursesPage = () => {
+  const router = useRouter()
+  const handleSubmit = async (e) => {
+    e.preventDefault();
+    const formData = new FormData(e.currentTarget);
+    const coursesData = Object.fromEntries(formData.entries());
+    console.log(coursesData);
+
+    const res = await fetch('http://localhost:5000/courses', {
+      method: "POST",
+      headers: {
+        'content-type': 'application/json'
+      },
+      body: JSON.stringify(coursesData)
+    })
+
+    await res.json()
+    router.push('/courses')
+
+
+
+
+  };
+
   return (
     <main className="relative min-h-screen overflow-hidden bg-gradient-to-br from-slate-50 via-blue-50/60 to-indigo-50 px-4 py-16">
       <div className="pointer-events-none absolute -top-32 -left-32 h-96 w-96 rounded-full bg-blue-300/30 blur-3xl" />
@@ -29,32 +56,50 @@ const AddCoursesPage = () => {
 
       <div className="relative mx-auto max-w-2xl rounded-[2rem] border border-white/70 bg-white/85 p-8 shadow-[0_30px_70px_-25px_rgba(37,99,235,0.35)] backdrop-blur-xl md:p-12">
         <div className="text-center">
-          <span className="mx-auto flex h-16 w-16 items-center justify-center rounded-2xl bg-gradient-to-br from-blue-600 to-indigo-600 text-3xl text-white shadow-lg shadow-blue-300/60">
-            <HiOutlineBookOpen />
-          </span>
+          <div className="flex justify-center">
+            <Image src="/assets/logo.png" width={50} height={50} alt="logo" />
+          </div>
           <h1 className="mt-5 text-4xl font-black tracking-tight text-slate-900">
             Create New <span className="text-blue-600">Course</span>
           </h1>
           <p className="mt-2 text-slate-500">Share your knowledge with the world</p>
         </div>
 
-        <form className="mt-10 space-y-6">
+        <form onSubmit={handleSubmit} className="mt-10 space-y-6">
           <Field label="Course Title">
-            <input type="text" placeholder="e.g. Next.js 15 Masterclass" className={fieldClass} />
+            <input
+              required
+              name="title"
+              type="text"
+              placeholder="e.g. Next.js 15 Masterclass"
+              className={fieldClass}
+            />
           </Field>
 
           <Field label="Description">
-            <textarea rows={5} placeholder="What will students learn in this course?" className={`${fieldClass} resize-none`} />
+            <textarea
+              required
+              name="description"
+              rows={5}
+              placeholder="What will students learn in this course?"
+              className={`${fieldClass} resize-none`}
+            />
           </Field>
 
           <div className="grid gap-6 md:grid-cols-2">
             <Field label="Thumbnail URL">
-              <input type="url" placeholder="https://images.unsplash.com/..." className={fieldClass} />
+              <input
+                required
+                name="thumbnail"
+                type="url"
+                placeholder="https://images.unsplash.com/..."
+                className={fieldClass}
+              />
             </Field>
 
             <Field label="Category">
               <div className="relative">
-                <select defaultValue="" className={`${fieldClass} appearance-none pr-11`}>
+                <select required name="category" defaultValue="" className={`${fieldClass} appearance-none pr-11`}>
                   <option value="" disabled>
                     Select a category
                   </option>
@@ -69,11 +114,25 @@ const AddCoursesPage = () => {
             </Field>
 
             <Field label="Price ($)">
-              <input type="number" min="0" step="0.01" placeholder="0.00" className={fieldClass} />
+              <input
+                required
+                name="price"
+                type="number"
+                min="0"
+                step="0.01"
+                placeholder="0.00"
+                className={fieldClass}
+              />
             </Field>
 
             <Field label="Duration">
-              <input type="text" placeholder="e.g. 12h 30m" className={fieldClass} />
+              <input
+                required
+                name="duration"
+                type="text"
+                placeholder="e.g. 12h 30m"
+                className={fieldClass}
+              />
             </Field>
           </div>
 
