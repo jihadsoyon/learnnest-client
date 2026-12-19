@@ -80,6 +80,13 @@ const SignupPage = () => {
   }
 
 
+    const handleGoogleSignUp = async () => {
+    const data = await authClient.signIn.social({
+      provider: "google",
+    });
+  }
+
+
   return (
     <main className="relative min-h-screen overflow-hidden bg-gradient-to-br from-slate-50 via-blue-50/60 to-indigo-50 px-4 py-16">
       <div className="pointer-events-none absolute -top-32 -left-32 h-96 w-96 rounded-full bg-blue-300/30 blur-3xl" />
@@ -140,6 +147,7 @@ const SignupPage = () => {
 
             <button
               type="button"
+              onClick={handleGoogleSignUp}
               className="group flex w-full items-center justify-center gap-3 rounded-2xl border border-slate-200 bg-white py-3.5 font-semibold text-slate-700 shadow-sm transition hover:-translate-y-0.5 hover:border-blue-300 hover:shadow-lg hover:shadow-blue-100"
             >
               <FaGoogle className="text-red-500 transition group-hover:scale-110" />

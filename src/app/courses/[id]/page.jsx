@@ -1,11 +1,16 @@
-import { CourseEditModal } from '@/components/ui/CourseEditModal';
-import { DeleteAlert } from '@/components/ui/DeleteAlert';
+
+import EnrolledCard from '@/components/ui/EnrolledCard';
 import Image from 'next/image';
 import { HiOutlineClock, HiOutlineBookOpen, HiOutlineUserGroup, HiOutlineCheckCircle, HiOutlinePencilAlt, HiOutlineTrash } from 'react-icons/hi';
 
-const features = ['Lifetime Access', 'Expert Guidance', 'Verified Certificate'];
+
 
 const CourseDetailsPage = async ({ params }) => {
+
+
+
+
+
     const { id } = await params;
 
     const res = await fetch(`http://localhost:5000/courses/${id}`);
@@ -75,41 +80,7 @@ const CourseDetailsPage = async ({ params }) => {
 
                 {/* Right: sticky price card */}
                 <aside className="lg:sticky lg:top-28 lg:self-start">
-                    <div className="rounded-[2rem] border border-white/70 bg-white/90 p-8 shadow-[0_30px_70px_-25px_rgba(37,99,235,0.35)] backdrop-blur-xl">
-                        <p className="text-xs font-black uppercase tracking-[0.25em] text-slate-400">Course price</p>
-                        <p className="mt-2 text-5xl font-black text-blue-600">${price}</p>
-
-                        <p className="mt-6 text-sm text-slate-600">
-                            <span className="font-bold text-slate-900">Instructor:</span> {instructor}
-                        </p>
-
-                        <div className="my-6 h-px bg-slate-100" />
-
-                        <ul className="space-y-3">
-                            {features.map((f) => (
-                                <li key={f} className="flex items-center gap-3 text-sm font-semibold text-slate-700">
-                                    <HiOutlineCheckCircle className="text-lg text-blue-600" /> {f}
-                                </li>
-                            ))}
-                        </ul>
-
-                        <button
-                            type="button"
-                            className="mt-8 w-full rounded-2xl bg-gradient-to-r from-blue-600 to-indigo-600 py-4 font-bold text-white shadow-lg shadow-blue-300/60 transition hover:-translate-y-0.5 hover:shadow-blue-400/70"
-                        >
-                            Enroll Now
-                        </button>
-
-                        {/* Admin actions */}
-                        <div className="mt-4 grid grid-cols-2 gap-3">
-                            <CourseEditModal course={course} />
-                            <DeleteAlert course={course}/>
-                        </div>
-
-                        <p className="mt-4 text-center text-xs font-semibold text-slate-400">
-                            30-Day Money-Back Guarantee • Secure Payment
-                        </p>
-                    </div>
+                    <EnrolledCard course={course} />
                 </aside>
             </div>
         </main>

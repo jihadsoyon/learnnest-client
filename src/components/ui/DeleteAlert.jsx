@@ -21,6 +21,7 @@ export function DeleteAlert({ course }) {
 
         await res.json()
         if (res.ok) {
+
             router.push(`http://localhost:3000/courses/`);
         }
 
@@ -30,7 +31,8 @@ export function DeleteAlert({ course }) {
     return (
         <AlertDialog>
             <Button
-                className="flex items-center justify-center gap-2 rounded-2xl border border-rose-200 bg-rose-50 py-3 text-sm font-bold text-rose-500 transition hover:bg-rose-500 hover:text-white"
+                variant="danger"
+                className="flex items-center justify-center gap-2 rounded-2xl border border-rose-200 bg-rose-50 py-6 px-8 text-sm font-bold text-rose-500 transition hover:bg-rose-500 hover:text-white"
             >
                 <HiOutlineTrash className="text-base" /> Delete
             </Button>

@@ -1,5 +1,7 @@
 'use client';
 
+import { authClient } from '@/lib/auth-client';
+import { Avatar, Button } from '@heroui/react';
 import Image from 'next/image';
 import Link from 'next/link';
 import { usePathname } from 'next/navigation';
@@ -37,8 +39,20 @@ const NavLink = ({ href, label, pathname, onClick }) => {
 };
 
 const Navbar = () => {
+    const {
+        data: session,
+    } = authClient.useSession()
+
+    const user = session?.user;
+    // console.log(user);
+
     const pathname = usePathname();
     const [open, setOpen] = useState(false);
+
+    const handleSignOut = async () => {
+        await authClient.signOut();
+    }
+
 
     return (
         <header className="sticky top-0 z-50 px-4 pt-4">
@@ -62,15 +76,31 @@ const Navbar = () => {
 
                 {/* Desktop actions */}
                 <div className="hidden items-center gap-4 md:flex">
-                    <Link href="/login" className="font-semibold text-slate-600 transition hover:text-blue-600">
-                        Login
-                    </Link>
-                    <Link
-                        href="/signup"
-                        className="rounded-full bg-gradient-to-r from-blue-600 to-indigo-600 px-5 py-2.5 font-bold text-white shadow-lg shadow-blue-300/50 transition hover:-translate-y-0.5 hover:shadow-blue-400/70"
-                    >
-                        Join Free
-                    </Link>
+                    {
+                        user ?
+                            <>
+                                <div className='flex items-center gap-2'>
+                                    <Avatar>
+                                        <Avatar.Image alt="John Doe" src={user?.image} />
+                                        <Avatar.Fallback>{user?.name.charAt(0)}</Avatar.Fallback>
+                                    </Avatar>
+                                    <Button variant='danger' onClick={handleSignOut}>
+                                        Signout
+                                    </Button>
+                                </div>
+                            </> :
+                            <>
+                                <Link href="/login" className="font-semibold text-slate-600 transition hover:text-blue-600">
+                                    Login
+                                </Link>
+                                <Link
+                                    href="/signup"
+                                    className="rounded-full bg-gradient-to-r from-blue-600 to-indigo-600 px-5 py-2.5 font-bold text-white shadow-lg shadow-blue-300/50 transition hover:-translate-y-0.5 hover:shadow-blue-400/70"
+                                >
+                                    Join Free
+                                </Link>
+                            </>
+                    }
                 </div>
 
                 {/* Mobile toggle */}
@@ -94,18 +124,31 @@ const Navbar = () => {
                             </li>
                         ))}
                     </ul>
-                    <div className="mt-5 flex items-center justify-between border-t border-slate-100 pt-5">
-                        <Link href="/login" onClick={() => setOpen(false)} className="font-semibold text-slate-600">
-                            Login
-                        </Link>
-                        <Link
-                            href="/signup"
-                            onClick={() => setOpen(false)}
-                            className="rounded-full bg-gradient-to-r from-blue-600 to-indigo-600 px-5 py-2.5 font-bold text-white"
-                        >
-                            Join Free
-                        </Link>
-                    </div>
+                    {
+                        user ?
+                            <>
+                                <div className='flex items-center gap-2'>
+                                    <Avatar>
+                                        <Avatar.Image alt="John Doe" src={user?.image} />
+                                        <Avatar.Fallback>{user?.name.charAt(0)}</Avatar.Fallback>
+                                    </Avatar>
+                                    <Button variant='danger' onClick={handleSignOut}>
+                                        Signout
+                                    </Button>
+                                </div>
+                            </> :
+                            <>
+                                <Link href="/login" className="font-semibold text-slate-600 transition hover:text-blue-600">
+                                    Login
+                                </Link>
+                                <Link
+                                    href="/signup"
+                                    className="rounded-full bg-gradient-to-r from-blue-600 to-indigo-600 px-5 py-2.5 font-bold text-white shadow-lg shadow-blue-300/50 transition hover:-translate-y-0.5 hover:shadow-blue-400/70"
+                                >
+                                    Join Free
+                                </Link>
+                            </>
+                    }
                 </div>
             )}
         </header>
