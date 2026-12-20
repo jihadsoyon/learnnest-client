@@ -30,13 +30,11 @@ const AddCoursesPage = () => {
   const router = useRouter()
 
   const handleSubmit = async (e) => {
-
     e.preventDefault();
     const formData = new FormData(e.currentTarget);
     const coursesData = Object.fromEntries(formData.entries());
-    console.log(coursesData);
 
-    const { data: tokenData } = await authClient.token()
+    const { data: tokenData, error: tokenError } = await authClient.token();
 
     if (tokenError || !tokenData?.token) {
       alert('Login session পাওয়া যায়নি, আবার login করুন');
@@ -44,22 +42,21 @@ const AddCoursesPage = () => {
     }
 
     const res = await fetch(`${process.env.NEXT_PUBLIC_SERVER_URL}/courses`, {
-      method: "POST",
+      method: 'POST',
       headers: {
         'content-type': 'application/json',
-        authorization: `Bearer ${tokenData?.token}`
-
+        authorization: `Bearer ${tokenData.token}`,
       },
-      body: JSON.stringify(coursesData)
-    })
+      body: JSON.stringify(coursesData),
+    });
 
-    await res.json()
+    if (!res.ok) {
+      alert('Course save হয়নি, আবার চেষ্টা করুন');
+      return;
+    }
 
-    router.push('/courses')
+    router.push('/courses');
     router.refresh();
-
-
-
   };
 
   return (
@@ -158,7 +155,6 @@ const AddCoursesPage = () => {
             </button>
             <button
               type="submit"
-              onClick={() => router.back()}
               className="flex-1 rounded-2xl bg-gradient-to-r from-blue-600 to-indigo-600 py-3.5 font-bold text-white shadow-lg shadow-blue-300/60 transition hover:-translate-y-0.5 hover:shadow-blue-400/70"
             >
               Publish Course
