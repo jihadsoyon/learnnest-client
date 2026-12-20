@@ -11,7 +11,7 @@ const DashboardPage = async () => {
     const { token } = await auth.api.getToken({
         headers: await headers()
     })
-    const res = await fetch(`http://localhost:5000/enrolledCourse/${user?.id}`, { cache: 'no-store', headers: {
+    const res = await fetch(`${process.env.NEXT_PUBLIC_SERVER_URL}/enrolledCourse/${user?.id}`, { cache: 'no-store', headers: {
         authorization: `Bearer ${token}`
     } });
     const enrolled = await res.json();

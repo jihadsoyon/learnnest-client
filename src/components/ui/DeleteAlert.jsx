@@ -13,7 +13,7 @@ export function DeleteAlert({ course }) {
         const { data: tokenData } = await authClient.token()
         e.preventDefault();
 
-        const res = await fetch(`http://localhost:5000/courses/${course._id}`, {
+        const res = await fetch(`${process.env.NEXT_PUBLIC_SERVER_URL}/courses/${course._id}`, {
             method: 'DELETE',
             headers: {
                 'content-type': 'application/json',

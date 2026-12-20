@@ -3,7 +3,7 @@ import CourseCard from '@/components/ui/CourseCard';
 import { HiOutlineSearch, HiOutlineBookOpen, HiOutlineAdjustments } from 'react-icons/hi';
 
 const CourseGrid = async () => {
-  const res = await fetch('http://localhost:5000/courses', { cache: 'no-store' });
+  const res = await fetch(`${process.env.NEXT_PUBLIC_SERVER_URL}/courses`, { cache: 'no-store' });
   if (!res.ok) throw new Error(`Failed to load courses: ${res.status}`);
   const courses = await res.json();
 

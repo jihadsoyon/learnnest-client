@@ -35,7 +35,7 @@ const AddCoursesPage = () => {
     const coursesData = Object.fromEntries(formData.entries());
     console.log(coursesData);
 
-    const res = await fetch('http://localhost:5000/courses', {
+    const res = await fetch(`${process.env.NEXT_PUBLIC_SERVER_URL}/courses`, {
       method: "POST",
       headers: {
         'content-type': 'application/json',
