@@ -28,12 +28,20 @@ const Field = ({ label, children, className = '' }) => (
 
 const AddCoursesPage = () => {
   const router = useRouter()
+
   const handleSubmit = async (e) => {
-    const { data: tokenData } = await authClient.token()
+
     e.preventDefault();
     const formData = new FormData(e.currentTarget);
     const coursesData = Object.fromEntries(formData.entries());
     console.log(coursesData);
+
+    const { data: tokenData } = await authClient.token()
+
+    if (tokenError || !tokenData?.token) {
+      alert('Login session পাওয়া যায়নি, আবার login করুন');
+      return;
+    }
 
     const res = await fetch(`${process.env.NEXT_PUBLIC_SERVER_URL}/courses`, {
       method: "POST",
@@ -46,9 +54,9 @@ const AddCoursesPage = () => {
     })
 
     await res.json()
-    
-    router.push('/courses')
 
+    router.push('/courses')
+    router.refresh();
 
 
 
@@ -150,6 +158,7 @@ const AddCoursesPage = () => {
             </button>
             <button
               type="submit"
+              onClick={() => router.back()}
               className="flex-1 rounded-2xl bg-gradient-to-r from-blue-600 to-indigo-600 py-3.5 font-bold text-white shadow-lg shadow-blue-300/60 transition hover:-translate-y-0.5 hover:shadow-blue-400/70"
             >
               Publish Course

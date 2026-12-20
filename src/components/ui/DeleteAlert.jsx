@@ -10,9 +10,9 @@ export function DeleteAlert({ course }) {
     const router = useRouter()
 
     const handleDelete = async (e) => {
-        const { data: tokenData } = await authClient.token()
         e.preventDefault();
-
+        
+        const { data: tokenData } = await authClient.token()
         const res = await fetch(`${process.env.NEXT_PUBLIC_SERVER_URL}/courses/${course._id}`, {
             method: 'DELETE',
             headers: {

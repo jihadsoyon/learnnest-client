@@ -56,12 +56,13 @@ export function CourseEditModal({ course }) {
 
     const router = useRouter()
     const handleSubmit = async (e) => {
-        const { data: tokenData } = await authClient.token()
+        
         e.preventDefault();
 
         const formData = new FormData(e.currentTarget);
         const upadatedData = Object.fromEntries(formData.entries());
 
+        const { data: tokenData } = await authClient.token()
 
         const res = await fetch(`${process.env.NEXT_PUBLIC_SERVER_URL}/courses/${_id}`, {
             method: 'PATCH',

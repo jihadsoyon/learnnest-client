@@ -8,10 +8,10 @@ import { HiOutlineClock, HiOutlineBookOpen, HiOutlineUserGroup, HiOutlineCheckCi
 
 
 const CourseDetailsPage = async ({ params }) => {
-    
+
     const { id } = await params;
 
-    const {token} =await auth.api.getToken({
+    const { token } = await auth.api.getToken({
         headers: await headers()
     })
 
@@ -19,9 +19,13 @@ const CourseDetailsPage = async ({ params }) => {
 
     const res = await fetch(`${process.env.NEXT_PUBLIC_SERVER_URL}/courses/${id}`, {
         headers: {
-            authorization : `Bearer ${token}`
+            authorization: `Bearer ${token}`
         }
     });
+
+    if (res.status === 404) notFound();
+    if (!res.ok) throw new Error(`Failed to load course: ${res.status}`);
+    
     const course = await res.json();
 
     const {
