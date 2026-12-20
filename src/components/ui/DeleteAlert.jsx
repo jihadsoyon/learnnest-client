@@ -25,7 +25,7 @@ export function DeleteAlert({ course }) {
         await res.json()
         if (res.ok) {
 
-            router.push(`http://localhost:3000/courses/`);
+            router.push(`/courses`);
         }
 
 

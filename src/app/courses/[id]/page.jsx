@@ -3,6 +3,7 @@ import EnrolledCard from '@/components/ui/EnrolledCard';
 import { auth } from '@/lib/auth';
 import { headers } from 'next/headers';
 import Image from 'next/image';
+import { notFound } from 'next/navigation';
 import { HiOutlineClock, HiOutlineBookOpen, HiOutlineUserGroup, HiOutlineCheckCircle, HiOutlinePencilAlt, HiOutlineTrash } from 'react-icons/hi';
 
 
@@ -25,7 +26,7 @@ const CourseDetailsPage = async ({ params }) => {
 
     if (res.status === 404) notFound();
     if (!res.ok) throw new Error(`Failed to load course: ${res.status}`);
-    
+
     const course = await res.json();
 
     const {
