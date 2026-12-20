@@ -1,18 +1,16 @@
-import { NextResponse } from 'next/server'
-import { auth } from './lib/auth';
-import { headers } from 'next/headers';
+import { NextResponse } from 'next/server';
+import { getSessionCookie } from 'better-auth/cookies';
 
-// This function can be marked `async` if using `await` inside
-export async function proxy(request) {
+export function proxy(request) {
+  const sessionCookie = getSessionCookie(request);
 
-    const session = await auth.api.getSession({ headers: await headers() });
+  if (!sessionCookie) {
+    return NextResponse.redirect(new URL('/login', request.url));
+  }
 
-    if (!session) {
-        return NextResponse.redirect(new URL('/login', request.url))
-    }
-
+  return NextResponse.next();
 }
 
 export const config = {
-    matcher: ['/dashboard', '/courses/:path', '/add-course' ]
-}
+  matcher: ['/dashboard', '/courses/:path*', '/add-course'],
+};
