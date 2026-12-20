@@ -51,10 +51,14 @@ const EnrolledCard = ({ course }) => {
 
         }
 
+        const { data: tokenData } = await authClient.token()
+        // console.log(tokenData);
+
         const res = await fetch('http://localhost:5000/enrolledCourse', {
             method: "POST",
             headers: {
-                'content-type': 'application/json'
+                'content-type': 'application/json',
+                authorization: `Bearer ${tokenData?.token}`
             },
             body: JSON.stringify(enrolledData)
         });

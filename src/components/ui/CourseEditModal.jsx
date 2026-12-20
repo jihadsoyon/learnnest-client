@@ -1,6 +1,7 @@
 "use client";
 
 
+import { authClient } from "@/lib/auth-client";
 import {
     Button,
     Form,
@@ -55,6 +56,7 @@ export function CourseEditModal({ course }) {
 
     const router = useRouter()
     const handleSubmit = async (e) => {
+        const { data: tokenData } = await authClient.token()
         e.preventDefault();
 
         const formData = new FormData(e.currentTarget);
@@ -64,7 +66,8 @@ export function CourseEditModal({ course }) {
         const res = await fetch(`http://localhost:5000/courses/${_id}`, {
             method: 'PATCH',
             headers: {
-                'content-type': 'application/json'
+                'content-type': 'application/json',
+                authorization: `Bearer ${tokenData?.token}`
             },
             body: JSON.stringify(upadatedData)
 

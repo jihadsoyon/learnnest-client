@@ -1,5 +1,6 @@
 'use client';
 
+import { authClient } from '@/lib/auth-client';
 import Image from 'next/image';
 import { useRouter } from 'next/navigation';
 import { HiOutlineBookOpen, HiOutlineChevronDown } from 'react-icons/hi';
@@ -28,6 +29,7 @@ const Field = ({ label, children, className = '' }) => (
 const AddCoursesPage = () => {
   const router = useRouter()
   const handleSubmit = async (e) => {
+    const { data: tokenData } = await authClient.token()
     e.preventDefault();
     const formData = new FormData(e.currentTarget);
     const coursesData = Object.fromEntries(formData.entries());
@@ -36,7 +38,9 @@ const AddCoursesPage = () => {
     const res = await fetch('http://localhost:5000/courses', {
       method: "POST",
       headers: {
-        'content-type': 'application/json'
+        'content-type': 'application/json',
+        authorization: `Bearer ${tokenData?.token}`
+
       },
       body: JSON.stringify(coursesData)
     })

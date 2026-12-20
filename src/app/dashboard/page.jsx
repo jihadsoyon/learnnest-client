@@ -8,8 +8,12 @@ import { HiOutlineBookOpen, HiOutlineClock, HiOutlineMail, HiOutlineArrowRight }
 const DashboardPage = async () => {
     const session = await auth.api.getSession({ headers: await headers() });
     const user = session?.user;
-
-    const res = await fetch(`http://localhost:5000/enrolledCourse/${user?.id}`, { cache: 'no-store' });
+    const { token } = await auth.api.getToken({
+        headers: await headers()
+    })
+    const res = await fetch(`http://localhost:5000/enrolledCourse/${user?.id}`, { cache: 'no-store', headers: {
+        authorization: `Bearer ${token}`
+    } });
     const enrolled = await res.json();
 
     // Show each course once, even if it was stored more than once
@@ -113,7 +117,7 @@ const DashboardPage = async () => {
                                     </div>
 
                                     <div className="flex flex-wrap items-center justify-end gap-3 border-t border-dashed border-blue-100 pt-4">
-                                        <CourseDeleteAlert course={course}/>
+                                        <CourseDeleteAlert course={course} />
                                         <Link
                                             href={`/courses/${course.courseID}`}
                                             className="flex items-center gap-2 rounded-full bg-gradient-to-r from-blue-600 to-indigo-600 px-5 py-2.5 text-sm font-bold text-white shadow-lg shadow-blue-300/50 transition hover:-translate-y-0.5"

@@ -139,7 +139,7 @@ const Footer = () => {
 
         {/* Bottom bar */}
         <div className="mt-16 flex flex-col items-center justify-between gap-6 border-t border-white/10 pt-8 md:flex-row">
-          <p className="text-sm">© {new Date().getFullYear()} learnnest Inc. All rights reserved.</p>
+          <p className="text-sm">© 2026 learnnest Inc. All rights reserved.</p>
 
           <div className="flex items-center gap-3">
             {socials.map(({ icon: Icon, label, href }) => (

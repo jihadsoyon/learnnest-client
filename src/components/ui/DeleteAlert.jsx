@@ -1,5 +1,6 @@
 "use client";
 
+import { authClient } from "@/lib/auth-client";
 import { AlertDialog, Button } from "@heroui/react";
 import { useRouter } from "next/navigation";
 
@@ -9,12 +10,14 @@ export function DeleteAlert({ course }) {
     const router = useRouter()
 
     const handleDelete = async (e) => {
+        const { data: tokenData } = await authClient.token()
         e.preventDefault();
 
         const res = await fetch(`http://localhost:5000/courses/${course._id}`, {
             method: 'DELETE',
             headers: {
-                'content-type': 'application/json'
+                'content-type': 'application/json',
+                 authorization: `Bearer ${tokenData?.token}`
             }
 
         })

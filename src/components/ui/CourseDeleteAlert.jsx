@@ -1,18 +1,29 @@
 "use client";
 
+import { authClient } from "@/lib/auth-client";
 import { AlertDialog, Button } from "@heroui/react";
 import { useRouter } from "next/navigation";
 
 import { HiOutlineTrash } from "react-icons/hi";
 
 export function CourseDeleteAlert({ course }) {
-    console.log(course);
+    // console.log(course);
+
+
 
     const router = useRouter()
 
     const handleDelete = async () => {
+
+        const { data: tokenData } = await authClient.token()
+
         const res = await fetch(`http://localhost:5000/enrolledCourse/${course._id}`, {
             method: "DELETE",
+            headers: {
+                'content-type': 'application/json',
+                authorization: `Bearer ${tokenData?.token}`
+            }
+
         });
 
         if (!res.ok) {

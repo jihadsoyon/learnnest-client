@@ -1,19 +1,27 @@
 
 import EnrolledCard from '@/components/ui/EnrolledCard';
+import { auth } from '@/lib/auth';
+import { headers } from 'next/headers';
 import Image from 'next/image';
 import { HiOutlineClock, HiOutlineBookOpen, HiOutlineUserGroup, HiOutlineCheckCircle, HiOutlinePencilAlt, HiOutlineTrash } from 'react-icons/hi';
 
 
 
 const CourseDetailsPage = async ({ params }) => {
-
-
-
-
-
+    
     const { id } = await params;
 
-    const res = await fetch(`http://localhost:5000/courses/${id}`);
+    const {token} =await auth.api.getToken({
+        headers: await headers()
+    })
+
+
+
+    const res = await fetch(`http://localhost:5000/courses/${id}`, {
+        headers: {
+            authorization : `Bearer ${token}`
+        }
+    });
     const course = await res.json();
 
     const {
