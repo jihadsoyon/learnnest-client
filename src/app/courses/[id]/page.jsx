@@ -6,18 +6,25 @@ import Image from 'next/image';
 import { notFound } from 'next/navigation';
 import { HiOutlineClock, HiOutlineBookOpen, HiOutlineUserGroup, HiOutlineCheckCircle, HiOutlinePencilAlt, HiOutlineTrash } from 'react-icons/hi';
 
+const isValidObjectId = (value) => /^[a-fA-F0-9]{24}$/.test(value);
+
 
 
 const CourseDetailsPage = async ({ params }) => {
 
     const { id } = await params;
 
+    // Backend e request jawar age invalid ID reject
+    if (!isValidObjectId(id)) notFound();
+
+    const session = await auth.api.getSession({ headers: await headers() });
+    if (!session) redirect('/login');
+
     const { token } = await auth.api.getToken({
         headers: await headers()
-    })
+    });
 
-
-
+    // Network error hole fetch throw korbe, error.jsx dhorbe
     const res = await fetch(`${process.env.NEXT_PUBLIC_SERVER_URL}/courses/${id}`, {
         headers: {
             authorization: `Bearer ${token}`
@@ -25,6 +32,7 @@ const CourseDetailsPage = async ({ params }) => {
     });
 
     if (res.status === 404) notFound();
+    if (res.status === 401 || res.status === 403) redirect('/login');
     if (!res.ok) throw new Error(`Failed to load course: ${res.status}`);
 
     const course = await res.json();
@@ -34,9 +42,7 @@ const CourseDetailsPage = async ({ params }) => {
         title,
         description,
         category,
-        price,
         duration,
-        instructor = 'Mentora Instructor',
         lessons = 20,
         students = 15,
     } = course;
